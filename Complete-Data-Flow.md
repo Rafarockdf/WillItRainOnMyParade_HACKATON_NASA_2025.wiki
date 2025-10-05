@@ -31,5 +31,9 @@
     → MetricSelector interaction
     → DetailedMetric display  
     → AI explanation (optional)
+    → CSV download (optional)
+        → Confirmation modal
+        → POST /api/download
+        → File generation & download
     → MiniSparkline charts
 ```
