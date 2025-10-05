@@ -19,6 +19,8 @@ web/app/src/
 │       │   └── route.ts          # Geocoding
 │       ├── forecast/
 │       │   └── route.ts          # Proxy to Python API
+│       ├── download/
+│       │   └── route.ts          # CSV download generation
 │       └── ai/
 │           └── explain-weather/
 │               └── route.ts      # AI explanations
