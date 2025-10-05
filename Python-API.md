@@ -1,34 +1,36 @@
-## 🐍 API Python (Backend)
+---
 
-### **📍 Estrutura do Projeto**
+## 🐍 Python API (Backend)
+
+### **📍 Project Structure**
 
 ```
 data/
 ├── app/
 │   ├── __init__.py                     # Factory pattern Flask app
-│   ├── config.py                       # Configurações principais
-│   ├── config_env.py                   # Variáveis de ambiente
-│   ├── mapeamento_pontos_coletaveis.py # Mapeamento de variáveis NASA
+│   ├── config.py                       # Main configurations
+│   ├── config_env.py                   # Environment variables
+│   ├── mapeamento_pontos_coletaveis.py # NASA variables mapping
 │   ├── api/
-│   │   └── routes.py                   # Endpoints da API
+│   │   └── routes.py                   # API endpoints
 │   ├── services/
-│   │   ├── collect_api_giovanni.py     # Coleta dados NASA Giovanni
-│   │   ├── transform.py                # Transformação de dados
-│   │   ├── modelos.py                  # Modelos Prophet ML
-│   │   └── load.py                     # Carregamento para BD (futuro)
+│   │   ├── collect_api_giovanni.py     # NASA Giovanni data collection
+│   │   ├── transform.py                # Data transformation
+│   │   ├── modelos.py                  # Prophet ML models
+│   │   └── load.py                     # DB loading (future)
 │   └── utils/
-│       ├── LatLonToTimeZone.py         # Conversão timezone
+│       ├── LatLonToTimeZone.py         # Timezone conversion
 │       └── collect_last_date_last_update_giovanni.py
-├── run.py                              # Servidor de produção
+├── run.py                              # Production server
 └── api/
-    └── api_dados_nasa.py               # Legado
+    └── api_dados_nasa.py               # Legacy
 ```
 
-### **🌐 Rotas da API Python**
+### **🌐 Python API Routes**
 
 #### **POST `/collect`**
 
-**Descrição**: Endpoint principal que executa toda a pipeline de dados meteorológicos.
+**Description**: Main endpoint that executes the entire meteorological data pipeline.
 
 **Payload**:
 ```json
@@ -39,26 +41,26 @@ data/
 }
 ```
 
-**Parâmetros**:
-- `lat` (float): Latitude da localização
-- `lon` (float): Longitude da localização  
-- `datetime` (string): Data/hora do evento no formato "YYYY-MM-DD HH:MM:SS"
+**Parameters**:
+- `lat` (float): Location latitude
+- `lon` (float): Location longitude
+- `datetime` (string): Event date/time in "YYYY-MM-DD HH:MM:SS" format
 
-**Pipeline de Processamento**:
-1. **Coleta de Dados**: Busca variáveis MERRA-2 da NASA Giovanni
-2. **Transformação**: Processa e normaliza os dados coletados
-3. **Modelagem**: Aplica modelo Prophet para previsão temporal
-4. **Resposta**: Retorna previsão estruturada em JSON
+**Processing Pipeline**:
+1. **Data Collection**: Fetches MERRA-2 variables from NASA Giovanni
+2. **Transformation**: Processes and normalizes collected data
+3. **Modeling**: Applies Prophet model for temporal prediction
+4. **Response**: Returns structured JSON forecast
 
-**Variáveis NASA Coletadas**:
+**NASA Variables Collected**:
 
-| **Lista 1 (MERRA)**                | **Lista 2 (MERRA-2)**              |
+| **List 1 (MERRA)**                | **List 2 (MERRA-2)**              |
 |------------------------------------|-------------------------------------|
 | `M2I1NXLFO_5_12_4_QLML`           | `M2T1NXFLX_5_12_4_PRECTOTCORR`     |
 | `M2I1NXLFO_5_12_4_TLML`           | `M2T1NXSLV_5_12_4_TQV`             |
 | `M2I1NXLFO_5_12_4_SPEEDLML`       |                                     |
 
-**Resposta Estruturada**:
+**Structured Response**:
 ```json
 {
   "message": "Data processed successfully!",
@@ -104,7 +106,7 @@ data/
 }
 ```
 
-**Códigos de Status**:
-- `200`: Sucesso na previsão
-- `400`: Dados inválidos no payload
-- `500`: Erro interno de processamento
+**Status Codes**:
+- `200`: Successful prediction
+- `400`: Invalid payload data
+- `500`: Internal processing error
