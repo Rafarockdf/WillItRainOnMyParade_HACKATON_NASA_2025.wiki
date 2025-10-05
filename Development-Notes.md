@@ -20,5 +20,3 @@
 - **Commits**: Conventional Commits
 - **Components**: PascalCase with JSDoc
 - **APIs**: RESTful with standard JSON response
-
----
