@@ -250,3 +250,68 @@ const handleDownloadConfirm = async () => {
 - Groq HTTP status propagation
 - Detailed logs for debugging
 - Fallback to "No AI response"
+
+#### **`/api/download`**
+
+**File**: `app/api/download/route.ts`
+
+**Method**: `POST`
+
+**Description**: Generates and serves CSV files combining NASA metadata with forecast data for download.
+
+**Payload**:
+```json
+{
+  "forecast": {
+    "temperature": {
+      "predicted": 25.3,
+      "interval_90": [22.1, 28.5],
+      "unit": "°C"
+    },
+    "humidity": {
+      "predicted": 0.65,
+      "interval_90": [0.55, 0.75]
+    }
+    // ... other forecast metrics
+  },
+  "location": {
+    "lat": -23.5505,
+    "lng": -46.6333,
+    "formattedAddress": "São Paulo, SP"
+  },
+  "timestamp": "2024-05-01 18:00:00"
+}
+```
+
+**Processing**:
+1. **Data Collection**: Retrieves forecast data from request body
+2. **NASA Metadata**: Includes predefined NASA variables information (MERRA-2)
+3. **CSV Generation**: Combines both datasets into structured CSV format
+4. **File Response**: Returns downloadable CSV with appropriate headers
+
+**CSV Structure**:
+```csv
+Variable Code,Long Name,Detailed Description,Unit,Data Collection,Data Source Link
+QLML,Surface Specific Humidity,Instantaneous specific humidity...,kg kg-1,MERRA-2 M2I1NXLFO,https://...
+TLML,Surface Air Temperature,Instantaneous air temperature...,K,MERRA-2 M2I1NXLFO,https://...
+SPEEDLML,Surface Wind Speed,Instantaneous wind speed...,m s-1,MERRA-2 M2I1NXLFO,https://...
+PRECTOTCORR,Bias-Corrected Total Precipitation,Total precipitation...,kg m-2 s-1,M2T1NXFLX,https://...
+TQV,Total Precipitable Water Vapor,Total precipitable water vapor...,kg m-2,M2T1NXSLV,https://...
+
+Forecast Data:
+{JSON representation of forecast data}
+```
+
+**Response Headers**:
+- `Content-Type`: `text/csv`
+- `Content-Disposition`: `attachment; filename=forecast-data.csv`
+
+**Error Handling**:
+- Validates JSON payload structure
+- Returns 500 status with error details on processing failure
+- Graceful fallback for malformed data
+
+**Status Codes**:
+- `200`: Successful CSV generation and download
+- `400`: Invalid or missing forecast data
+- `500`: Internal processing error
