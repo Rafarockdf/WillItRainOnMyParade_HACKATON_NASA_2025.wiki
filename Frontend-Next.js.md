@@ -1,5 +1,3 @@
-## ⚛️ Frontend Next.js
-
 ### **📂 Frontend Structure**
 
 ```
@@ -76,6 +74,7 @@ web/app/src/
 - **Interactive metrics selector**
 - **Detailed visualization** by metric
 - **AI explanations** with toggle show/hide
+- **CSV data download** with confirmation modal
 - **Temporal charts** (Using Plotly.js)
 - **Informative badges** (location, date, source)
 
@@ -83,18 +82,43 @@ web/app/src/
 - `sessionStorage.eventData`: Event information
 - `sessionStorage.forecastData`: Forecast data
 
-#### **`/about` (About)**
+**Download Feature**:
+The forecast page includes a centralized CSV download functionality that combines NASA metadata with forecast predictions:
 
-**Component**: `app/about/page.tsx`
-- Project information
-- Methodology used
-- Credits and sources
+**Download Flow**:
+1. User clicks the "Download CSV" button (centrally positioned)
+2. Confirmation modal appears with detailed information about file contents
+3. User can review what will be downloaded:
+   - NASA variables data (MERRA-2)
+   - Weather forecasts for the event
+   - Location and date information
+   - Confidence metrics and intervals
+4. User chooses "Cancel" or "Download CSV"
+5. On confirmation, file is generated and downloaded automatically
 
-#### **`/about/contact` (Contact)**
+**File Contents**:
+- **NASA Variables**: Complete metadata from `info.csv` including variable codes, descriptions, units, and data source links
+- **Forecast Data**: All meteorological predictions with confidence intervals
+- **Event Details**: Location coordinates, formatted address, and event timing
+- **Format**: CSV with estimated size of 10-50 KB
 
-**Component**: `app/about/contact/page.tsx`
-- Team contact information
-- GitHub repository links
+**Technical Implementation**:
+```typescript
+const handleDownload = () => {
+  setShowDownloadModal(true); // Show confirmation modal
+};
+
+const handleDownloadConfirm = async () => {
+  // Fetch data from sessionStorage
+  // POST to /api/download route
+  // Generate and download CSV file
+};
+```
+
+**UI Components**:
+- **Download Button**: Emerald-themed with download icon, positioned centrally alongside AI explanation button
+- **Confirmation Modal**: Dark/light theme compatible modal with backdrop blur
+- **Progress States**: Button disabled states and error handling
 
 ### **🔌 Next.js API Routes**
 
