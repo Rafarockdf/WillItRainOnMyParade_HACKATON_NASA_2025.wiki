@@ -1,21 +1,21 @@
-# Documentação Técnica - Will It Rain On My Parade? 🌦️
+# Technical Documentation - Will It Rain On My Parade? 🌦️
 
-## Sumário Executivo
+## Executive Summary
 
-O **Will It Rain On My Parade?** é uma aplicação web de previsão meteorológica inteligente que utiliza dados da NASA para fornecer previsões precisas de condições climáticas para eventos específicos. O projeto consiste em uma API Python (Flask) para processamento de dados meteorológicos e uma interface web Next.js para interação do usuário.
+**Will It Rain On My Parade?** is an intelligent weather forecasting web application that uses NASA data to provide accurate weather condition predictions for specific events. The project consists of a Python API (Flask) for meteorological data processing and a Next.js web interface for user interaction.
 
 ---
 
-## 🏗️ Arquitetura Geral
+## 🏗️ General Architecture
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Frontend      │    │   Next.js API   │    │   Python API    │
 │   (Next.js)     │◄──►│   Routes        │◄──►│   (Flask)       │
 │                 │    │                 │    │                 │
-│ - Formulário    │    │ - /api/geocode  │    │ - /collect      │
-│ - Visualização  │    │ - /api/forecast │    │                 │
-│ - IA Insights   │    │ - /api/ai/*     │    │                 │
+│ - Form          │    │ - /api/geocode  │    │ - /collect      │
+│ - Visualization │    │ - /api/forecast │    │                 │
+│ - AI Insights   │    │ - /api/ai/*     │    │                 │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
                                 │                       │
                                 ▼                       ▼
