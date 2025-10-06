@@ -1,3 +1,5 @@
+## ⚙️ Configuration and Environment
+
 ### **Python (.env)**
 
 ```env
