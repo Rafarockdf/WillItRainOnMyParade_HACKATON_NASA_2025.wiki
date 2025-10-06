@@ -37,13 +37,20 @@
 
 **Main Function**:
 
-- **`modelo(df_completed, date)`**
   - Implements **5 independent Prophet models**:
     - Temperature (`TLML`)
     - Humidity (`QLML`) 
     - Wind speed (`SPEEDLML`)
     - Precipitation (`PRECTOTCORR`)
     - Water vapor (`TQV`)
+  - Loads and saves global Prophet models in PostgreSQL (`modelos_treinados` table)
+  - Loads and saves forecasts in PostgreSQL (`previsoes` table)
+
+**Database Functions:**
+- `save_model(tipo, model_pickle)`: Saves a global Prophet model by type in the database.
+- `load_model(tipo)`: Loads a global Prophet model by type from the database.
+- `save_forecast(lat, lon, date, forecast_json)`: Saves a forecast for a location and date.
+- `load_forecast(lat, lon, date)`: Loads a forecast for a location and date.
   
   **Prophet Configuration**:
   ```python
@@ -68,6 +75,8 @@
   - Determines timezone based on geographic coordinates
   - Returns temporal offset as timedelta
   - Used for timestamp localization
+
+### **🚀 Production Server**
 
 **`run.py`** - Waitress Configuration:
 ```python
