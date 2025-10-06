@@ -17,10 +17,14 @@ data/
 │   │   ├── collect_api_giovanni.py     # NASA Giovanni data collection
 │   │   ├── transform.py                # Data transformation
 │   │   ├── modelos.py                  # Prophet ML models
+│   │   ├── store_forecast.py                  # Prophet ML models
 │   │   └── load.py                     # DB loading (future)
 │   └── utils/
 │       ├── LatLonToTimeZone.py         # Timezone conversion
 │       └── collect_last_date_last_update_giovanni.py
+│── sql/
+│    │──db.sql
+│
 ├── run.py                              # Production server
 └── api/
     └── api_dados_nasa.py               # Legacy
