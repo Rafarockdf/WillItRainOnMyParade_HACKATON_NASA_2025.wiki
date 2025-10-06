@@ -8,6 +8,13 @@ GIOVANNI_TOKEN=your_nasa_token_here
 
 # Timezone API (if used)
 TIMEZONE_API_KEY=your_timezone_key
+
+# Database (PostgreSQL)
+DB_HOST=your_db_host
+DB_PORT=your_db_port
+DB_NAME=your_db_name
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
 ```
 
 ### **Next.js (.env.local)**
