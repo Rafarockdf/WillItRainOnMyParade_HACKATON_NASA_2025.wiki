@@ -53,8 +53,9 @@ data/
 **Processing Pipeline**:
 1. **Data Collection**: Fetches MERRA-2 variables from NASA Giovanni
 2. **Transformation**: Processes and normalizes collected data
-3. **Modeling**: Applies Prophet model for temporal prediction
-4. **Response**: Returns structured JSON forecast
+3. **Database Interaction**: Loads and saves global Prophet models and forecasts in PostgreSQL
+4. **Modeling**: Applies Prophet model for temporal prediction (using global models)
+5. **Response**: Returns structured JSON forec
 
 **NASA Variables Collected**:
 
