@@ -4,7 +4,7 @@
 - **Concurrency**: 8 Waitress threads + 5 ThreadPoolExecutor workers
 - **Cache**: Not implemented (future: Redis)
 - **ML Horizon**: 2920 hourly periods (≈4 months)
-
+- **Database Optimization**: Prophet models and forecasts are stored and loaded directly from PostgreSQL, reducing redundant computation and improving scalability.
 ### **Next.js Frontend**
 
 - **Bundle Size**: Optimized with Tree Shaking
