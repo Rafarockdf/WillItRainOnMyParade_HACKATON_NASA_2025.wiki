@@ -1,4 +1,4 @@
-
+```
 DROP TABLE modelos_treinados;
 DROP TABLE previsoes;
 DROP TABLE historico_localizacao;
@@ -28,4 +28,4 @@ CREATE TABLE historico_localizacao (
     prectotcorr FLOAT,
     tqv FLOAT,
     PRIMARY KEY (lat, lon, timestamp_local)
-);
+);```
